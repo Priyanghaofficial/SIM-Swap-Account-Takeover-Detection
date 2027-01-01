@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIM-Swap ATO Monitor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="eyebrow">POST-AUTHENTICATION SECURITY</span><h1>Account Takeover Monitor</h1></div>
+    <span class="status"><i></i> Demo environment</span>
+  </header>
+  <main>
+    <section class="intro">
+      <div><p class="eyebrow">SIM-SWAP DETECTION</p><h2>Look beyond a successful OTP.</h2>
+      <p class="muted">Behavioural signals and ordered account events are combined to estimate session risk.</p></div>
+      <div class="method"><b>XGBoost</b><span>+</span><b>LSTM</b><span>→</span><b>Risk fusion</b></div>
+    </section>
+    <section class="notice"><b>Prototype notice</b> Scores use synthetic training data. Suggested actions are decision support only; no real account is blocked and no alert is sent.</section>
+    <section class="section-head"><div><p class="eyebrow">SCENARIO EXPLORER</p><h2>Sample account sessions</h2></div><span class="muted">Train models first with <code>python train.py</code></span></section>
+    <section class="cards">
+      {% for name, item in scenarios.items() %}
+      {% set output = outputs[name] %}
+      <article class="card">
+        <div class="card-head"><span class="tag">{{ name.replace('_', ' ') }}</span>
+        {% if output %}<span class="risk {{ output.risk_level|lower }}">{{ output.risk_level }} risk</span>{% else %}<span class="risk pending">Not trained</span>{% endif %}</div>
+        <h3>{{ item.description }}</h3>
+        {% if output %}
+        <div class="score-row"><strong>{{ "%.1f"|format(output.risk_score * 100) }}<small>/100</small></strong><span>Account takeover risk</span></div>
+        <div class="meter"><span class="{{ output.risk_level|lower }}" style="width: {{ output.risk_score * 100 }}%"></span></div>
+        <p class="action">Suggested action: <b>{{ output.suggested_action }}</b></p>
+        <details><summary>Signals and model scores</summary>
+          <ul>{% for reason in output.indicators %}<li>{{ reason }}</li>{% endfor %}</ul>
+          <p class="muted">Behavioural: {{ output.component_scores.behavioural }} · Sequential: {{ output.component_scores.sequential }}</p>
+        </details>
+        {% else %}<p class="muted">Run the training command to generate local model artifacts and enable scoring.</p>{% endif %}
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+  <footer>SIM-Swap-Driven Account Takeover Detection · Synthetic-data academic prototype</footer>
+</body>
+</html>
