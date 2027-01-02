@@ -1,4 +1,4 @@
-"""Train the synthetic SIM-swap ATO detection pipeline."""
+"""Train the synthetic SIM-swap risk-scoring pipeline."""
 from pathlib import Path
 import json
 import numpy as np
