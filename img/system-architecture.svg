@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="760" viewBox="0 0 1440 760" role="img" aria-labelledby="title desc">
-<title id="title">SIM-Swap Account Takeover Detection System Architecture</title>
+<title id="title">Adaptive Explainable Risk Scoring for Real-Time Account Recovery Abuse Detection in SIM Swap Driven Account Takeover — System Architecture</title>
 <desc id="desc">Account events are transformed into behavioural features and event sequences. XGBoost and LSTM produce scores, which are fused with a SIM-change indicator using logistic regression. The final risk level is shown on a Flask dashboard.</desc>
 <defs>
   <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#102b3b"/><stop offset="1" stop-color="#183f50"/></linearGradient>
@@ -14,8 +14,8 @@
   </style>
 </defs>
 <rect width="1440" height="760" fill="url(#bg)"/>
-<text x="720" y="62" text-anchor="middle" class="heading">SIM-SWAP-DRIVEN ACCOUNT TAKEOVER DETECTION</text>
-<text x="720" y="96" text-anchor="middle" class="sub">Post-authentication behavioural and sequential risk analysis</text>
+<text x="720" y="62" text-anchor="middle" class="heading">ADAPTIVE RISK SCORING FOR SIM-SWAP ATO</text>
+<text x="720" y="96" text-anchor="middle" class="sub">Account recovery abuse detection using behavioural and sequential analysis</text>
 
 <rect x="480" y="135" width="480" height="100" class="box"/>
 <text x="720" y="176" text-anchor="middle" class="label">Account Activity Events</text>
