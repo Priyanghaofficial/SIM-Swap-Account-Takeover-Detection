@@ -1,4 +1,6 @@
-# API reference
+# Adaptive Explainable Risk Scoring for Real-Time Account Recovery Abuse Detection in SIM Swap Driven Account Takeover
+
+## API reference
 
 Start the server after training the models:
 
@@ -18,7 +20,7 @@ Example response:
 ```json
 {
   "status": "ok",
-  "service": "sim-swap-ato-demo"
+  "service": "adaptive-explainable-risk-scoring-demo"
 }
 ```
 
