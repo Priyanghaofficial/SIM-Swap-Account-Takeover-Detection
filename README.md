@@ -1,90 +1,136 @@
-# SIM-Swap-Driven Account Takeover Detection
+# Beyond Authentication: SIM-Swap-Driven Account Takeover Detection
 
-A post-authentication security prototype combining SIM-change context, account behaviour and ordered event patterns to estimate the risk of SIM-swap-driven account takeover (ATO).
+**Behavioral and Sequential Analysis for Detecting SIM-Swap-Driven Account Takeover**
 
-> **Reconstruction notice:** This is a clean reference implementation reconstructed from the supplied project report and presentation. It is not the original source code or original trained model files. The report's performance numbers are documented separately below and are not claimed as reproduced by this repository.
+A post-authentication security prototype that combines SIM-change context, user behaviour and ordered account events to estimate the risk of account takeover.
 
-## Why this project?
+> **Reconstruction notice:** This repository contains a runnable reference implementation reconstructed from the supplied project report and presentation. It is not the original source code or original trained model files. Metrics copied from the report are labelled separately and are not claimed as reproduced by this repository.
 
-A SIM-swap attacker may gain control of a victim's mobile number and receive SMS OTPs. A successful OTP check therefore does not guarantee that subsequent account activity is legitimate. This prototype adds a risk-analysis layer after authentication.
+## About
 
-## Pipeline
+SIM swapping occurs when an attacker gains control of a victim's mobile number and may receive SMS-based one-time passwords (OTPs). As a result, an attacker can sometimes pass traditional authentication even though they are not the legitimate account owner.
 
-1. Generate synthetic genuine and takeover sessions.
-2. Extract behavioural indicators and encode ordered account events.
-3. Train an XGBoost model on tabular behaviour.
-4. Train an LSTM model on event sequences.
-5. Fuse both model scores and the recent SIM-change indicator with logistic regression.
-6. Map the risk score to Low / Medium / High and display it in a Flask dashboard.
+This project adds a security layer **after authentication**. It monitors signals such as recent SIM changes, unfamiliar devices, unusual login locations, repeated OTP requests, password changes, beneficiary additions and transaction behaviour. The system combines behavioural and sequential analysis to produce an Account Takeover Risk Score.
 
-## Architecture
+The prototype is intended as a demonstration of risk-based monitoring. It does not connect to real banking or telecom systems.
 
-```text
-Synthetic account events
-        |
-        v
-Feature engineering + ordered event sequence
-        |                         |
-        v                         v
-  Behavioural model           Sequence model
-     XGBoost                      LSTM
-        |                         |
-        +-----------+-------------+
-                    |
-           Risk-score fusion
-           Logistic Regression
-                    |
-                    v
-       Account Takeover Risk Score
-                    |
-          Low / Medium / High
-                    |
-                    v
-             Flask dashboard
-```
+## Features
 
-## Behaviour features
+- **Post-authentication monitoring:** evaluates account activity after a successful login or OTP check.
+- **SIM-swap context:** considers whether a SIM change was reported within the previous 72 hours.
+- **Behavioural analysis:** uses XGBoost to score tabular indicators such as device, location, login and transaction patterns.
+- **Sequential analysis:** uses an LSTM model to analyse the order of account events.
+- **Risk-score fusion:** combines the XGBoost score, LSTM score and SIM-change indicator using Logistic Regression.
+- **Risk classification:** categorises activity as Low, Medium or High Risk.
+- **Decision support:** maps risk bands to Allow, Verify or Block / Alert recommendations.
+- **Flask dashboard:** displays scenario scores, risk levels, model scores and rule-based indicators.
+- **Synthetic data and tests:** generates sample sessions and includes automated tests for data validation and API routes.
 
-The nine tabular indicators are `sim_changed_72h`, `new_device`, `distance_km`, `otp_requests`, `night_login`, `password_changed`, `beneficiary_added`, `amount_ratio`, and `failed_logins`.
+## Requirements
 
-The event vocabulary includes `PAD`, `LOGIN`, `SIM_CHANGE`, `NEW_DEVICE`, `NEW_LOCATION`, `OTP_REQUEST`, `PASSWORD_CHANGE`, `ADD_BENEFICIARY`, `TRANSACTION`, `BALANCE_CHECK`, and `LOGOUT`. Sequences are padded to 12 positions.
+- **Operating System:** Windows 10/11 or Linux (64-bit recommended).
+- **Python:** Python 3.10 or newer.
+- **Hardware:** CPU-based training; 8 GB RAM recommended.
+- **Machine Learning:** XGBoost, PyTorch and scikit-learn.
+- **Data handling:** NumPy and pandas.
+- **Web framework:** Flask.
+- **Testing:** pytest.
+- **Development tools:** Git and an IDE such as VS Code or PyCharm.
 
-## Risk bands
-
-| Score | Risk level | Suggested action |
-|---|---|---|
-| < 0.30 | Low | Allow |
-| 0.30 to < 0.70 | Medium | Verify |
-| >= 0.70 | High | Block / alert |
-
-Actions are decision-support recommendations only. The demo does not connect to a bank or telecom operator and does not block real transactions.
-
-## Quick start
-
-Python 3.10 or newer is recommended.
+Install the dependencies:
 
 ```bash
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## System Architecture
+
+The system processes account activity through two parallel analysis paths. XGBoost analyses behavioural features, while LSTM analyses the sequence of events. Logistic Regression combines those scores with the SIM-change indicator and sends the final risk classification to the dashboard.
+
+![SIM-Swap Detection System Architecture](img/system-architecture.svg)
+
+### Processing flow
+
+1. Generate or receive account activity events.
+2. Prepare nine behavioural features and an ordered event sequence.
+3. Pass behavioural features to XGBoost.
+4. Pass event sequences to the LSTM model.
+5. Fuse the model scores with the SIM-change indicator.
+6. Generate a risk score and classify it into Low, Medium or High.
+7. Display the result and contributing indicators in the Flask dashboard.
+
+## Output
+
+The dashboard includes five sample scenarios:
+
+| Scenario | Description |
+|---|---|
+| Normal login | Routine activity from a familiar device and location |
+| New phone | A genuine user signs in from a newly replaced phone |
+| Genuine SIM replacement | A legitimate SIM replacement followed by routine activity |
+| SIM-swap attack | SIM change followed by a new device, password change and beneficiary activity |
+| Early attack detection | Suspicious account-control events appear before a transaction |
+
+Risk bands used by the prototype:
+
+| Risk score | Risk level | Suggested action |
+|---|---|---|
+| Below 0.30 | Low | Allow |
+| 0.30 to below 0.70 | Medium | Verify |
+| 0.70 or above | High | Block / Alert |
+
+The dashboard is generated locally after model training. To view it, run `python train.py`, then `python app.py`, and open http://127.0.0.1:5000.
+
+**Important:** The actions are recommendations only. The prototype does not actually block transactions or send alerts.
+
+## Results and Impact
+
+The supplied project report describes an evaluation using **20,000 simulated account sessions**, including **1,553 takeover sessions**. It describes a stratified split of 12,000 training sessions, 4,000 validation sessions and 4,000 test sessions.
+
+The report states the following results for its simulated test set:
+
+| Model | Accuracy | Precision | Recall | F1-score | ROC-AUC | PR-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| XGBoost | 0.990 | 0.966 | 0.906 | 0.935 | 0.998 | 0.985 |
+| LSTM | 0.992 | 0.960 | 0.935 | 0.948 | 0.998 | 0.986 |
+| Fused score | 0.993 | 0.983 | 0.929 | 0.955 | 0.996 | 0.978 |
+
+The report also records that 18 takeover sessions in the test set were classified as Low Risk. These numbers are **reported results from the supplied project report**, not fresh results generated by this reconstructed code. Because the data is synthetic and rule-driven, these figures do not establish real-world banking accuracy.
+
+The project demonstrates how multiple security signals can be combined to detect suspicious activity after authentication, including patterns that may appear before a fraudulent transaction.
+
+## Limitations and Future Work
+
+- The prototype uses simulated data; no real banking, customer or telecom data is included.
+- SIM-change information is simulated and would require an authorised telecom signal in a production system.
+- The prototype has no persistent database or production analyst authentication.
+- Alert generation and actual transaction blocking are not implemented.
+- Event time gaps are not yet modelled.
+- Future work includes authorised data integration, timestamp-aware sequence modelling, secure persistence, audit logs, notifications and independent evaluation on representative consented data.
+
+## Articles Published / References
+
+1. M. Gao, “Account Takeover Detection on E-Commerce Platforms,” *2022 IEEE International Conference on Smart Computing (SMARTCOMP)*, 2022. DOI: [10.1109/SMARTCOMP55677.2022.00052](https://doi.org/10.1109/SMARTCOMP55677.2022.00052).
+
+## Run the Project
+
+```bash
+git clone https://github.com/Priyanghaofficial/SIM-Swap-Account-Takeover-Detection.git
+cd SIM-Swap-Account-Takeover-Detection
 pip install -r requirements.txt
 python train.py
 python app.py
 ```
 
-Open http://127.0.0.1:5000. Training creates model files in `artifacts/`.
-
-Run tests with `pytest -q` or `python run_tests.py`.
-
-Score a scenario from the command line:
+Run the tests:
 
 ```bash
-python predict.py --scenario sim_swap_attack
+pytest -q
 ```
 
-Available scenarios: `normal_login`, `new_phone`, `genuine_sim_replacement`, `sim_swap_attack`, and `early_attack`.
+For API endpoints and request examples, see [docs/API.md](docs/API.md). For implementation details and reconstruction notes, see [docs/IMPLEMENTATION_NOTES.md](docs/IMPLEMENTATION_NOTES.md).
 
-## Project structure
+## Repository Structure
 
 ```text
 .
@@ -95,43 +141,12 @@ Available scenarios: `normal_login`, `new_phone`, `genuine_sim_replacement`, `si
 ├── scenarios.py
 ├── train.py
 ├── run_tests.py
-├── tests/
-│   └── test_pipeline.py
-├── templates/
-│   └── index.html
+├── docs/
+├── img/
+│   └── system-architecture.svg
 ├── static/
-│   └── style.css
-├── artifacts/       # generated locally; excluded from Git
+├── templates/
+├── tests/
 ├── requirements.txt
-└── .gitignore
+└── .github/workflows/
 ```
-
-## Results stated in the supplied project report
-
-The report describes 20,000 simulated sessions (1,553 takeover sessions) split into 12,000 training, 4,000 validation and 4,000 test sessions. It reports these metrics on its simulated test set:
-
-| Model | Accuracy | Precision | Recall | F1 | ROC-AUC | PR-AUC |
-|---|---:|---:|---:|---:|---:|---:|
-| XGBoost | 0.990 | 0.966 | 0.906 | 0.935 | 0.998 | 0.985 |
-| LSTM | 0.992 | 0.960 | 0.935 | 0.948 | 0.998 | 0.986 |
-| Fused score | 0.993 | 0.983 | 0.929 | 0.955 | 0.996 | 0.978 |
-
-These are transcribed from the report, not produced by or independently verified against this reconstructed repository. The report also states that 18 takeover sessions in the test set fell into the Low risk band. As the data is synthetic and rule-driven, these figures do not establish real-world banking accuracy.
-
-## Limitations and responsible use
-
-- Synthetic data only; no real customer, bank or telecom data is included.
-- SIM-change indicators are simulated.
-- The dashboard is a demonstration, not an authentication gateway or transaction-control system.
-- Allow / Verify / Block are recommendations only; no actual blocking or alert delivery is implemented.
-- The documented prototype used in-memory session handling; this reconstruction also does not provide a persistent production database or analyst authentication.
-- Displayed indicators are rule-based summaries, not a faithful mathematical explanation of model outputs.
-- Real deployment requires authorised telecom signals, service-provider event data, consent and privacy controls, security review, monitoring and independent evaluation.
-
-## Future work
-
-Integrate approved SIM-change and account-event feeds; model timestamps and event time gaps; add secured persistence, analyst authentication, audit logs and notifications; and evaluate on representative, consented data.
-
-## License
-
-No license has been selected. All rights reserved by default unless a license is added.
