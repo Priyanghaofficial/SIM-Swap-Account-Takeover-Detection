@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="760" viewBox="0 0 1440 760" role="img" aria-labelledby="title desc">
+<title id="title">SIM-Swap Account Takeover Detection System Architecture</title>
+<desc id="desc">Account events are transformed into behavioural features and event sequences. XGBoost and LSTM produce scores, which are fused with a SIM-change indicator using logistic regression. The final risk level is shown on a Flask dashboard.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#102b3b"/><stop offset="1" stop-color="#183f50"/></linearGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#7cc9c1"/></marker>
+  <style>
+    .heading{font:700 30px Arial,sans-serif;fill:#f5fbfc}.sub{font:16px Arial,sans-serif;fill:#b8ced5}
+    .box{fill:#f8fbfc;stroke:#9fc9cb;stroke-width:2;rx:18}.model{fill:#e9f4f3;stroke:#7db7b2;stroke-width:2;rx:18}
+    .fusion{fill:#fff4dc;stroke:#e0b866;stroke-width:2;rx:18}.out{fill:#e8f4eb;stroke:#8fc3a1;stroke-width:2;rx:18}
+    .label{font:700 19px Arial,sans-serif;fill:#173544}.small{font:14px Arial,sans-serif;fill:#516a75}
+    .line{stroke:#7cc9c1;stroke-width:4;fill:none;marker-end:url(#arrow)}
+    .pill{fill:#dcefed;rx:12}.pilltext{font:14px Arial,sans-serif;fill:#225c5b}
+  </style>
+</defs>
+<rect width="1440" height="760" fill="url(#bg)"/>
+<text x="720" y="62" text-anchor="middle" class="heading">SIM-SWAP-DRIVEN ACCOUNT TAKEOVER DETECTION</text>
+<text x="720" y="96" text-anchor="middle" class="sub">Post-authentication behavioural and sequential risk analysis</text>
+
+<rect x="480" y="135" width="480" height="100" class="box"/>
+<text x="720" y="176" text-anchor="middle" class="label">Account Activity Events</text>
+<text x="720" y="205" text-anchor="middle" class="small">SIM changes · Device · Location · OTP · Account · Transactions</text>
+
+<path d="M720 235 V278" class="line"/>
+<rect x="480" y="285" width="480" height="92" class="box"/>
+<text x="720" y="324" text-anchor="middle" class="label">Data Generation &amp; Feature Engineering</text>
+<text x="720" y="351" text-anchor="middle" class="small">9 behavioural features + ordered event sequence (12 positions)</text>
+
+<path d="M720 377 V420 H350 V455" class="line"/>
+<path d="M720 420 H1090 V455" class="line"/>
+
+<rect x="100" y="465" width="500" height="112" class="model"/>
+<text x="350" y="508" text-anchor="middle" class="label">Behavioural Analysis</text>
+<text x="350" y="538" text-anchor="middle" class="small">XGBoost · Tabular activity patterns</text>
+<rect x="840" y="465" width="500" height="112" class="model"/>
+<text x="1090" y="508" text-anchor="middle" class="label">Sequential Analysis</text>
+<text x="1090" y="538" text-anchor="middle" class="small">LSTM · Order of account events</text>
+
+<path d="M350 577 V616 H720 V640" class="line"/>
+<path d="M1090 577 V616 H720" class="line"/>
+
+<rect x="480" y="645" width="480" height="82" class="fusion"/>
+<text x="720" y="678" text-anchor="middle" class="label">Risk-Score Fusion</text>
+<text x="720" y="704" text-anchor="middle" class="small">Logistic Regression + SIM-change indicator</text>
+
+<text x="720" y="748" text-anchor="middle" class="sub">Final score → Low / Medium / High → Flask Security Dashboard</text>
+</svg>
