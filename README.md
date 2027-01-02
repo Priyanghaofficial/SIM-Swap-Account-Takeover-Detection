@@ -1,8 +1,8 @@
-# Beyond Authentication: SIM-Swap-Driven Account Takeover Detection
+# Adaptive Explainable Risk Scoring for Real-Time Account Recovery Abuse Detection in SIM Swap Driven Account Takeover
 
-**Behavioral and Sequential Analysis for Detecting SIM-Swap-Driven Account Takeover**
+**A prototype for scoring suspicious account-recovery and post-authentication activity associated with SIM-swap-driven account takeover.**
 
-A post-authentication security prototype that combines SIM-change context, user behaviour and ordered account events to estimate the risk of account takeover.
+An explainable risk-scoring prototype that combines SIM-change context, behavioural signals and ordered account events to assess suspicious account activity.
 
 > **Reconstruction notice:** This repository contains a runnable reference implementation reconstructed from the supplied project report and presentation. It is not the original source code or original trained model files. Metrics copied from the report are labelled separately and are not claimed as reproduced by this repository.
 
@@ -10,9 +10,9 @@ A post-authentication security prototype that combines SIM-change context, user 
 
 SIM swapping occurs when an attacker gains control of a victim's mobile number and may receive SMS-based one-time passwords (OTPs). As a result, an attacker can sometimes pass traditional authentication even though they are not the legitimate account owner.
 
-This project adds a security layer **after authentication**. It monitors signals such as recent SIM changes, unfamiliar devices, unusual login locations, repeated OTP requests, password changes, beneficiary additions and transaction behaviour. The system combines behavioural and sequential analysis to produce an Account Takeover Risk Score.
+This project adds a security layer **after authentication**. It monitors signals such as recent SIM changes, unfamiliar devices, unusual login locations, repeated OTP requests, password changes, beneficiary additions and transaction behaviour. The system combines behavioural and sequential analysis to produce an Account Takeover Risk Score, with rule-based indicator summaries to help explain flagged activity.
 
-The prototype is intended as a demonstration of risk-based monitoring. It does not connect to real banking or telecom systems.
+The prototype demonstrates risk-based monitoring for SIM-swap-driven account takeover and account-recovery abuse scenarios. It does not connect to real banking or telecom systems or ingest live account-recovery events.
 
 ## Features
 
@@ -47,7 +47,7 @@ pip install -r requirements.txt
 
 The system processes account activity through two parallel analysis paths. XGBoost analyses behavioural features, while LSTM analyses the sequence of events. Logistic Regression combines those scores with the SIM-change indicator and sends the final risk classification to the dashboard.
 
-![SIM-Swap Detection System Architecture](img/system-architecture.svg)
+![Adaptive explainable SIM-swap risk-scoring system architecture](img/system-architecture.svg)
 
 ### Processing flow
 
@@ -79,7 +79,7 @@ Risk bands used by the prototype:
 | 0.30 to below 0.70 | Medium | Verify |
 | 0.70 or above | High | Block / Alert |
 
-The dashboard is generated locally after model training. To view it, run `python train.py`, then `python app.py`, and open http://127.0.0.1:5000.
+The dashboard is generated locally after model training; it is a session-scoring demo, not a continuously connected real-time production service. To view it, run `python train.py`, then `python app.py`, and open http://127.0.0.1:5000.
 
 **Important:** The actions are recommendations only. The prototype does not actually block transactions or send alerts.
 
@@ -115,8 +115,8 @@ The project demonstrates how multiple security signals can be combined to detect
 ## Run the Project
 
 ```bash
-git clone https://github.com/Priyanghaofficial/SIM-Swap-Account-Takeover-Detection.git
-cd SIM-Swap-Account-Takeover-Detection
+git clone https://github.com/Priyanghaofficial/Adaptive-Explainable-Risk-Scoring-for-Real-Time-SIM-Swap-Account-Recovery-Abuse-Detection.git
+cd Adaptive-Explainable-Risk-Scoring-for-Real-Time-SIM-Swap-Account-Recovery-Abuse-Detection
 pip install -r requirements.txt
 python train.py
 python app.py
