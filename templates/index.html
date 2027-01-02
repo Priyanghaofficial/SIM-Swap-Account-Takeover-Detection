@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SIM-Swap ATO Monitor</title>
+  <title>Adaptive Explainable Risk Scoring for Real-Time Account Recovery Abuse Detection in SIM Swap Driven Account Takeover</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header class="topbar">
-    <div><span class="eyebrow">POST-AUTHENTICATION SECURITY</span><h1>Account Takeover Monitor</h1></div>
+    <div><span class="eyebrow">POST-AUTHENTICATION SECURITY</span><h1>Adaptive Risk Scoring Dashboard</h1></div>
     <span class="status"><i></i> Demo environment</span>
   </header>
   <main>
     <section class="intro">
-      <div><p class="eyebrow">SIM-SWAP DETECTION</p><h2>Look beyond a successful OTP.</h2>
-      <p class="muted">Behavioural signals and ordered account events are combined to estimate session risk.</p></div>
+      <div><p class="eyebrow">ACCOUNT RECOVERY ABUSE DETECTION</p><h2>Explainable risk scoring for SIM-swap-driven account takeover.</h2>
+      <p class="muted">Behavioural signals and ordered account events estimate session risk, with indicator summaries to explain suspicious activity.</p></div>
       <div class="method"><b>XGBoost</b><span>+</span><b>LSTM</b><span>→</span><b>Risk fusion</b></div>
     </section>
-    <section class="notice"><b>Prototype notice</b> Scores use synthetic training data. Suggested actions are decision support only; no real account is blocked and no alert is sent.</section>
+    <section class="notice"><b>Prototype notice</b> Scores use synthetic training data. This local prototype does not ingest live account-recovery events. Suggested actions are decision support only; no real account is blocked and no alert is sent.</section>
     <section class="section-head"><div><p class="eyebrow">SCENARIO EXPLORER</p><h2>Sample account sessions</h2></div><span class="muted">Train models first with <code>python train.py</code></span></section>
     <section class="cards">
       {% for name, item in scenarios.items() %}
