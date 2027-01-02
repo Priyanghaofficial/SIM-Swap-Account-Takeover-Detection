@@ -1,4 +1,4 @@
-"""Flask dashboard and JSON API for the SIM-swap ATO prototype."""
+"""Flask dashboard and JSON API for the adaptive SIM-swap risk-scoring prototype."""
 from flask import Flask, jsonify, render_template, request
 
 from predict import score_scenario, score_session
@@ -20,7 +20,7 @@ def index():
 
 @app.get("/api/health")
 def health():
-    return jsonify({"status": "ok", "service": "sim-swap-ato-demo"})
+    return jsonify({"status": "ok", "service": "adaptive-explainable-risk-scoring-demo"})
 
 
 @app.get("/api/scenarios")
